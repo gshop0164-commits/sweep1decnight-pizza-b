@@ -12,6 +12,8 @@ const PITCH_TEXT =
 
 const len = PITCH_TEXT.length;
 if (len < 1) abort("pitch empty");
+if (!PITCH_TEXT.includes("240 g of protein")) abort("pitch must state protein");
+if (!PITCH_TEXT.includes("20 minutes")) abort("pitch must state bake time");
 if (len > 600) abort(`pitch too long: ${len} chars, max 600`);
 if (/\r|\n/.test(PITCH_TEXT)) abort("pitch must be one paragraph");
 
